@@ -1,0 +1,4 @@
+{
+  // clangd replaces the Microsoft C/C++ extension's IntelliSense, which conflicts with it (specs/0003).
+  "C_Cpp.intelliSenseEngine": "disabled"
+}
