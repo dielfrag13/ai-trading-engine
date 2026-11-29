@@ -15,7 +15,7 @@ Decided 2026-11-28.
 ### Language & build
 
 - **C++23**, mainly for `std::expected` ([below](#errors)). The host's GCC 9 is too old, so the Nix toolchain is required. CMake presets + Ninja ([0004](../../specs/0004-build-and-test.md)).
-  - Whether both pinned compilers support what's needed is confirmed when the flake is written (the versions in current stable nixpkgs weren't confirmed on 2026-11-28). If one doesn't, the fallback is C++20 plus a small `expected` type of our own.
+  - Confirmed on 2026-11-29: GCC 15.3 and Clang 21.1 from nixpkgs 26.05 both compile and run `std::expected` and the standard time-zone support, so no C++20 fallback is needed.
 - **One CMake target per subfolder** (`engine_core`, `engine_adapters`, ...), with link dependencies that enforce the layering (e.g. `strategies` must not link `brokers`).
 
 ### Errors
@@ -42,7 +42,7 @@ All come from nixpkgs and are found with `find_package` ([0003](../../specs/0003
 | Wire and session-config JSON | Protobuf's JSON mapping | [specs/0005](../../specs/0005-wire-protocol.md), [specs/0007](../../specs/0007-configuration.md) |
 | Capture-file JSON | **simdjson** | Chosen for replay speed. It must hand back a number's exact text, for Kraken's `time` ([adapters/0001](../adapters/specs/0001-market-data-adapters.md#kraken-trade-field-mapping)); confirmed when the replay adapter is built |
 | SHA-256 (determinism hash) | **OpenSSL** | Also gives the venue connections TLS |
-| Time zones | `std::chrono` time zones, or Howard Hinnant's date library | For the calendars and the 8 PM New York trading day ([core/0002](../core/specs/0002-domain-model.md#calendars-and-the-trading-day)). The standard library's support is used if both compilers have it, otherwise the date library it was based on |
+| Time zones | `std::chrono` time zones | For the calendars and the 8 PM New York trading day ([core/0002](../core/specs/0002-domain-model.md#calendars-and-the-trading-day)). Both compilers support them, since both use GCC's standard library. **The time-zone rules come from Nix's `tzdata` package, pinned by `flake.lock`**, never from the host's `/usr/share/zoneinfo`, which the library reads by default (checked 2026-11-29, when the host had 2025b and nixpkgs 2026f). Otherwise two machines could give the same backtest different times and a different determinism hash. The library is pointed at Nix's copy when the time code is written. If that turns out not to be possible, Howard Hinnant's date library, which takes a folder, is used instead |
 | Compression | zlib | Carried over, for `.jsonl.gz` |
 | Logging | spdlog | [specs/0009](../../specs/0009-observability.md) |
 | Tests | GoogleTest with gmock | Tests in `engine/<folder>/tests/` ([specs/0004](../../specs/0004-build-and-test.md)) |
@@ -65,7 +65,7 @@ No SQLite: v0.1 has none, and a later candle store is decided when it's needed (
 - [x] Fixed-point vs `double` for prices and quantities. **128-bit fixed-point** (2026-11-27, core/0002).
 - [x] Exceptions vs result types. **Result values for expected failures, exceptions only for bugs** (2026-11-28).
 - [x] Threading model. **A thread per session, one network thread, and nothing on a session thread waits on I/O except replay reads** (2026-11-28).
-- [x] Which libraries? **Boost.Beast, simdjson, OpenSSL, zlib, spdlog and GoogleTest, plus Protobuf. Standard or Hinnant time zones** (2026-11-28).
+- [x] Which libraries? **Boost.Beast, simdjson, OpenSSL, zlib, spdlog and GoogleTest, plus Protobuf. Standard time zones, with the rules from Nix** (2026-11-28, time zones confirmed 2026-11-29).
 
 ## Changelog
 
@@ -77,3 +77,4 @@ No SQLite: v0.1 has none, and a later candle store is decided when it's needed (
 - 2026-11-27: Prices, quantities and money are 128-bit fixed-point (core/0002).
 - 2026-11-28: Owner review. C++23, to be confirmed against the pinned compilers. Result values for expected failures and exceptions only for bugs. A thread per session plus one network thread. Boost.Beast, simdjson, OpenSSL and time-zone support. No SQLite. Namespaces, file names, formatting, warnings and linting.
 - 2026-11-28: Accepted by the owner.
+- 2026-11-29: C++23 confirmed with GCC 15.3 and Clang 21.1 from nixpkgs 26.05, so the C++20 fallback is dropped. The time-zone rules come from Nix's pinned copy, never the host's (owner, during the Nix setup).
