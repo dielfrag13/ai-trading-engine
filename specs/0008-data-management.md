@@ -40,6 +40,7 @@ Decided 2026-11-25.
 
 - **Market calendars, instrument definitions and the stock trade-condition rules are committed**, unlike market data ([engine/core/0002](../engine/core/specs/0002-domain-model.md#calendars-and-the-trading-day), [engine/adapters/0001](../engine/adapters/specs/0001-market-data-adapters.md#which-stock-trades-count)). They are small and change rarely, and a backtest must read the same versions every time it runs.
 - A session records the SHA-256 of each reference file it reads, as it does for capture files.
+- It also records the version of the time-zone rules it used. They come from Nix's pinned copy, never the host's ([engine/0001](../engine/specs/0001-stack-and-conventions.md#libraries)).
 
 ### Derived data
 
@@ -90,3 +91,4 @@ Decided 2026-11-25.
 - 2026-11-25: Accepted by the owner.
 - 2026-11-27: Market calendars and instrument definitions are committed reference data (engine/core/0002).
 - 2026-11-29: The stock trade-condition rules are committed reference data too (engine/adapters/0001).
+- 2026-11-29: A session records the version of the time-zone rules it used (engine/0001).
