@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "mkhl.direnv",
+    "llvm-vs-code-extensions.vscode-clangd",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "ms-python.mypy-type-checker"
+  ]
+}

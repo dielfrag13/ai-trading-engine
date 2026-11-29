@@ -66,3 +66,37 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Nix build links and direnv's cache (specs/0003)
+result
+result-*
+.direnv/
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Market data, databases and logs live outside git (specs/0008).
+# Small fixtures in testdata/ are the exception.
+*.jsonl.gz
+!testdata/**/*.jsonl.gz
+*.db
+logs/
+
+# Secrets (specs/0003). The example file, with no values, is committed.
+.env
+.env.*
+!.env.example
+
+# Editor folders, except the shared VS Code files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
