@@ -88,7 +88,10 @@ Decided 2026-11-23.
 | `release.yml` | Version tag | Build the Docker images with Nix and push them to GHCR | later |
 
 - **Scheduled runs happen on GitHub's runners, not on the owner's machine**, so they don't depend on local infrastructure being up. This is a side project with irregular activity, and GitHub disables scheduled workflows in a public repo after 60 days without activity. `nightly.yml` is a convenience, never something correctness depends on.
-- **Caching:** the Nix store (a binary cache such as Cachix, or a Nix action backed by the GitHub Actions cache), ccache, and the pnpm store. The Nix cache is chosen when the first workflow is written, after checking that the candidate is still maintained. CI works without it, just more slowly.
+- **Caching:** the Nix store, ccache, and the pnpm store. CI works without them, just more slowly.
+  - **Nix is installed with `DeterminateSystems/determinate-nix-action`**, at the version the README installs locally, and **the Nix store is cached with `nix-community/cache-nix-action`** (decided 2026-11-30). It keeps the store in GitHub's Actions cache, so it needs no account and no secret. Only `master` saves a cache, which PRs then restore, so PRs don't fill GitHub's 10 GB limit.
+  - Ruled out: Magic Nix Cache, which now needs a FlakeHub account, and Cachix, whose uploads need a secret token.
+- **Actions are pinned to a commit SHA**, with the version in a comment.
 - **Artifacts:** each run uploads its test reports and backtest reports (including the determinism hash).
 - **Public repo:** CI logs and artifacts are public. No job uses secrets, and tests make no network calls ([AGENTS.md](../AGENTS.md)).
 
@@ -110,7 +113,7 @@ Decided 2026-11-23.
 - [x] Coverage reporting: wanted? Threshold? **Later, with no threshold** (2026-11-23).
 - [x] What does `nix flake check` cover, and is the frontend a Nix package? **Engine build, tests and formatting. The frontend's Nix packaging is deferred until images are built** (2026-11-23).
 - [x] Merge requirements? **All `ci.yml` jobs required, `e2e.yml` advisory at first** (2026-11-23).
-- [ ] Which Nix cache for CI? Decided when the first workflow is written (doesn't block).
+- [x] Which Nix cache for CI? **`nix-community/cache-nix-action`**, on GitHub's Actions cache (2026-11-30).
 
 ## Changelog
 
@@ -128,3 +131,4 @@ Decided 2026-11-23.
 - 2026-11-28: The build embeds its git commit and whether the tree had uncommitted changes (engine/plugins/0001).
 - 2026-11-29: The scripts' type checker is mypy, in strict mode (scripts/0001).
 - 2026-11-30: The spec lint also fails if a committed spec is a `Draft`.
+- 2026-11-30: Chose the Nix installer and cache for CI. Actions are pinned to a commit SHA.
