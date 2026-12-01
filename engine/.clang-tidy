@@ -1,0 +1,12 @@
+# The engine's lint (engine/specs/0001): the bug-finding and performance checks, as errors.
+# bugprone-easily-swappable-parameters is off: it flags almost every function with two
+# parameters of the same type.
+Checks: >
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters
+WarningsAsErrors: "*"
+# Third-party headers are system headers, which are skipped, so this covers the engine's.
+HeaderFilterRegex: ".*"

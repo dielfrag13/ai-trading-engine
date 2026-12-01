@@ -7,5 +7,5 @@ namespace {
 
 TEST(Placeholder, NamesItsFolder) { EXPECT_EQ(placeholder(), "sessions"); }
 
-}  // namespace
-}  // namespace eng::sessions
+} // namespace
+} // namespace eng::sessions

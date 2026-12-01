@@ -4,4 +4,4 @@ namespace eng::backtest {
 
 std::string_view placeholder() { return "backtest"; }
 
-}  // namespace eng::backtest
+} // namespace eng::backtest

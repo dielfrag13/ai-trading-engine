@@ -4,4 +4,4 @@ namespace eng::server {
 
 std::string_view placeholder() { return "server"; }
 
-}  // namespace eng::server
+} // namespace eng::server

@@ -7,5 +7,5 @@ namespace {
 
 TEST(Placeholder, NamesItsFolder) { EXPECT_EQ(placeholder(), "adapters"); }
 
-}  // namespace
-}  // namespace eng::adapters
+} // namespace
+} // namespace eng::adapters

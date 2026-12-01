@@ -19,4 +19,4 @@ TEST(FloatingPoint, NoContraction) {
     EXPECT_EQ(product, 0.0);
 }
 
-}  // namespace
+} // namespace

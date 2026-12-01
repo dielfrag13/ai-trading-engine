@@ -20,5 +20,5 @@ TEST(BuildInfo, RecordsAFullCommitOrUnknown) {
     EXPECT_THAT(std::string{build_info().commit}, testing::MatchesRegex("[0-9a-f]{40}|unknown"));
 }
 
-}  // namespace
-}  // namespace eng::core
+} // namespace
+} // namespace eng::core

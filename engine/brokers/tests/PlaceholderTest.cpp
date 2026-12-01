@@ -7,5 +7,5 @@ namespace {
 
 TEST(Placeholder, NamesItsFolder) { EXPECT_EQ(placeholder(), "brokers"); }
 
-}  // namespace
-}  // namespace eng::brokers
+} // namespace
+} // namespace eng::brokers

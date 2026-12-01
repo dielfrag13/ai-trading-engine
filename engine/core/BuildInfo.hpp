@@ -19,4 +19,4 @@ struct BuildInfo {
 // The commit as a report shows it, e.g. "a1b2c3d... (modified)".
 [[nodiscard]] std::string describe(const BuildInfo& info);
 
-}  // namespace eng::core
+} // namespace eng::core

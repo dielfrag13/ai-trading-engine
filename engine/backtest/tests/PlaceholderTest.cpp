@@ -7,5 +7,5 @@ namespace {
 
 TEST(Placeholder, NamesItsFolder) { EXPECT_EQ(placeholder(), "backtest"); }
 
-}  // namespace
-}  // namespace eng::backtest
+} // namespace
+} // namespace eng::backtest

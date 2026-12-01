@@ -4,4 +4,4 @@ namespace eng::risk {
 
 std::string_view placeholder() { return "risk"; }
 
-}  // namespace eng::risk
+} // namespace eng::risk

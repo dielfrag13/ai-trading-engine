@@ -7,5 +7,5 @@ namespace {
 
 TEST(Placeholder, NamesItsFolder) { EXPECT_EQ(placeholder(), "risk"); }
 
-}  // namespace
-}  // namespace eng::risk
+} // namespace
+} // namespace eng::risk

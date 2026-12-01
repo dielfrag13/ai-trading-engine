@@ -5,13 +5,12 @@
 
 namespace {
 
-constexpr std::string_view usage =
-    "usage: ai-trading-engine [--version | --help]\n"
-    "\n"
-    "  --version  print the git commit this binary was built from\n"
-    "  --help     print this message\n";
+constexpr std::string_view usage = "usage: ai-trading-engine [--version | --help]\n"
+                                   "\n"
+                                   "  --version  print the git commit this binary was built from\n"
+                                   "  --help     print this message\n";
 
-}  // namespace
+} // namespace
 
 int main(int argc, char* argv[]) {
     if (argc == 1) {

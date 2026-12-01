@@ -10,4 +10,4 @@ std::string describe(const BuildInfo& info) {
     return text;
 }
 
-}  // namespace eng::core
+} // namespace eng::core

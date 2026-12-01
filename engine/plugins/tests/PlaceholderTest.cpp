@@ -7,5 +7,5 @@ namespace {
 
 TEST(Placeholder, NamesItsFolder) { EXPECT_EQ(placeholder(), "plugins"); }
 
-}  // namespace
-}  // namespace eng::plugins
+} // namespace
+} // namespace eng::plugins

@@ -7,4 +7,4 @@ namespace eng::risk {
 // Stands in until this folder's first real code arrives, which deletes it.
 [[nodiscard]] std::string_view placeholder();
 
-}  // namespace eng::risk
+} // namespace eng::risk

@@ -4,4 +4,4 @@ namespace eng::brokers {
 
 std::string_view placeholder() { return "brokers"; }
 
-}  // namespace eng::brokers
+} // namespace eng::brokers
