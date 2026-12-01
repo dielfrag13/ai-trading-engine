@@ -1,12 +1,12 @@
-# The checks every change to master must pass (specs/0004). Each job runs a
-# `just` recipe in the Nix dev shell: the same command a developer runs.
+# The checks every change to dev and master must pass (specs/0004). Each job
+# runs a `just` recipe in the Nix dev shell: the same command a developer runs.
 name: ci
 
 on:
   pull_request:
-    branches: [master]
+    branches: [dev, master]
   push:
-    branches: [master]
+    branches: [dev, master]
 
 # The repo is public: jobs only read it, and none uses secrets.
 permissions:
@@ -19,7 +19,8 @@ concurrency:
 
 jobs:
   commits:
-    # Commits reach master only through PRs, so only a PR's commits are checked.
+    # Commits reach dev and master only through PRs, so only a PR's commits
+    # are checked.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
