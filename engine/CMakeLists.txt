@@ -36,6 +36,7 @@ find_package(GTest REQUIRED CONFIG)
 find_package(Protobuf REQUIRED CONFIG)
 find_package(ZLIB REQUIRED)
 
+include(GoogleTest)
 include(cmake/EngineTargets.cmake)
 
 enable_testing()

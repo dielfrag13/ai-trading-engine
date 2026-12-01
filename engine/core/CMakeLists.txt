@@ -15,3 +15,6 @@ add_custom_target(engine_build_info
 engine_add_library(core
     SOURCES BuildInfo.cpp ${build_info_data})
 add_dependencies(engine_core engine_build_info)
+
+engine_add_tests(core
+    SOURCES tests/BuildInfoTest.cpp tests/FloatingPointTest.cpp)

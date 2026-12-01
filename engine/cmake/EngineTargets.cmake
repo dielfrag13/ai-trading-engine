@@ -38,3 +38,21 @@ function(engine_add_library folder)
         target_link_libraries(${target} PUBLIC engine_${dep})
     endforeach()
 endfunction()
+
+# engine_add_tests(<folder> SOURCES <file>...)
+#
+# Adds engine_<folder>_tests, a GoogleTest program run through CTest. It links only its
+# folder's library, which also checks the folder's dependencies (specs/0004).
+function(engine_add_tests folder)
+    cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "SOURCES")
+    if(arg_UNPARSED_ARGUMENTS OR NOT arg_SOURCES)
+        message(FATAL_ERROR "usage: engine_add_tests(<folder> SOURCES <file>...)")
+    endif()
+
+    set(target engine_${folder}_tests)
+    add_executable(${target} ${arg_SOURCES})
+    target_link_libraries(${target} PRIVATE engine_options engine_${folder} GTest::gmock_main)
+    # Listing the tests when CTest runs, not after the build, gives the listing the test
+    # environment, e.g. the sanitizer settings in CMakePresets.json.
+    gtest_discover_tests(${target} TEST_PREFIX "${folder}." DISCOVERY_MODE PRE_TEST)
+endfunction()
