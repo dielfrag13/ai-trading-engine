@@ -33,7 +33,7 @@ This repo uses spec-driven development. The process is described in [`specs/READ
 
 - **Never commit or push without asking.** Always leave the change for the owner to review first.
 - **Draft specs stay local.** A spec is committed and pushed only after the owner accepts it. Until then it lives in the working tree uncommitted, and that file may be the only copy. Never stage a `Draft` spec. Never delete, move or overwrite an untracked spec file you didn't create in the current task, and never run anything that could remove one (e.g. `git clean`, `git stash -u`).
-- **Work on a branch, merge through a PR.** Branches are named `<type>/<issue#>-<slug>` (e.g. `feat/12-fill-model`). `master` is protected: changes land only through a PR with passing CI, merged with rebase-merge ([`specs/0003-environment.md`](specs/0003-environment.md)). A PR references its issue and any spec it implements.
+- **Branch from `dev`, and merge back into `dev` through a PR.** Start work branches from an up-to-date `dev`, and name them `<type>/<issue#>-<slug>` (e.g. `feat/12-fill-model`). Open the PR against `dev`. It lands with rebase-merge once CI passes. `master` only moves in formal merges from `dev`: a PR from `dev`, merged with a merge commit. Never open or merge one unless the owner asks ([`specs/0003-environment.md`](specs/0003-environment.md#git-conventions)). A PR references its issue and any spec it implements.
 - **Use [Conventional Commits](https://www.conventionalcommits.org/)**, e.g. `feat(engine/brokers): add fee model`, `fix(frontend): ...`, `docs(specs): ...`. Use the component path as the scope. Reference the spec or issue in the body (`Implements engine/brokers/specs/0001`, `Fixes #12`).
 - **Stage files by name** (`git add <paths>`). Never use `git add -A`, `git add .` or wildcards: that is how data and logs end up committed.
 - **No destructive commands without approval.** This includes `rm -rf`, `git reset --hard`, `git push --force`, `git clean`, rewriting history, deleting branches, and dropping or overwriting data files and databases.
@@ -89,7 +89,7 @@ Run these in the Nix dev shell, which direnv loads, or prefix them with `nix dev
 - `just fmt`: format all code.
 - `just lint`: check formatting and lint everything, including the specs.
 - `just test`: run all tests.
-- `just lint-commits`: check this branch's commit messages against `origin/master`.
+- `just lint-commits`: check this branch's commit messages against `origin/dev`.
 - `just flake-check`: run the checks that build in the Nix sandbox (`nix flake check`).
 
 So far they cover the specs, the scripts and the Nix files. The engine and frontend add their recipes when their code lands.

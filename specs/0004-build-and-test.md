@@ -82,14 +82,14 @@ Decided 2026-11-23.
 
 | Workflow | Trigger | Jobs | When |
 |---|---|---|---|
-| `ci.yml` | PRs to `master`, pushes to `master` | Conventional Commits check on the PR's commits; format and lint (C++, TS, Python, plus a spec lint: status header present, index up to date, no `Draft` spec committed); engine build + unit tests, matrix {GCC, Clang} × {debug, asan}; frontend typecheck, Vitest and build; scripts tests; headless determinism regression | v0.1 |
+| `ci.yml` | PRs and pushes to `dev` and `master` | Conventional Commits check on the PR's commits; format and lint (C++, TS, Python, plus a spec lint: status header present, index up to date, no `Draft` spec committed); engine build + unit tests, matrix {GCC, Clang} × {debug, asan}; frontend typecheck, Vitest and build; scripts tests; headless determinism regression | v0.1 |
 | `e2e.yml` | PRs that touch `frontend/` or `engine/server/` | Playwright against `just up`, replaying the `testdata/` dataset | v0.1 |
-| `nightly.yml` | Schedule | Longer backtest regressions; e2e on `master`; a PR that updates `flake.lock` | later, low priority |
+| `nightly.yml` | Schedule | Longer backtest regressions; e2e on `dev`; a PR into `dev` that updates `flake.lock` | later, low priority |
 | `release.yml` | Version tag | Build the Docker images with Nix and push them to GHCR | later |
 
 - **Scheduled runs happen on GitHub's runners, not on the owner's machine**, so they don't depend on local infrastructure being up. This is a side project with irregular activity, and GitHub disables scheduled workflows in a public repo after 60 days without activity. `nightly.yml` is a convenience, never something correctness depends on.
 - **Caching:** the Nix store, ccache, and the pnpm store. CI works without them, just more slowly.
-  - **Nix is installed with `DeterminateSystems/determinate-nix-action`**, at the version the README installs locally, and **the Nix store is cached with `nix-community/cache-nix-action`** (decided 2026-11-30). It keeps the store in GitHub's Actions cache, so it needs no account and no secret. Only `master` saves a cache, which PRs then restore, so PRs don't fill GitHub's 10 GB limit.
+  - **Nix is installed with `DeterminateSystems/determinate-nix-action`**, at the version the README installs locally, and **the Nix store is cached with `nix-community/cache-nix-action`** (decided 2026-11-30). It keeps the store in GitHub's Actions cache, so it needs no account and no secret. Only pushes to `dev` and `master` save a cache, which PRs then restore, so PRs don't fill GitHub's 10 GB limit.
   - Ruled out: Magic Nix Cache, which now needs a FlakeHub account, and Cachix, whose uploads need a secret token.
 - **Actions are pinned to a commit SHA**, with the version in a comment.
 - **Artifacts:** each run uploads its test reports and backtest reports (including the determinism hash).
@@ -99,7 +99,7 @@ Decided 2026-11-23.
 
 Decided 2026-11-23.
 
-- `master` is protected and requires a PR ([0003](0003-environment.md)).
+- `dev` and `master` are protected and require a PR ([0003](0003-environment.md)).
 - **Every `ci.yml` job is a required check**, including the commit-message check.
 - **`e2e.yml` is advisory** until it is stable, then becomes required.
 - An agent sets up the branch protection with `gh`, after asking the owner, once the first workflow has landed.
@@ -132,3 +132,4 @@ Decided 2026-11-23.
 - 2026-11-29: The scripts' type checker is mypy, in strict mode (scripts/0001).
 - 2026-11-30: The spec lint also fails if a committed spec is a `Draft`.
 - 2026-11-30: Chose the Nix installer and cache for CI. Actions are pinned to a commit SHA.
+- 2026-11-30: CI runs on `dev` as well as `master`, and both are protected (0003).
