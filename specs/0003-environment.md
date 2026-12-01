@@ -82,9 +82,13 @@ Decided 2026-11-23. It ignores:
 Decided 2026-11-23. Agent rules are in [`AGENTS.md`](../AGENTS.md).
 
 - **Commit messages:** [Conventional Commits](https://www.conventionalcommits.org/), with the component path as the scope (decided 2026-11-20). The types are `feat`, `fix`, `docs`, `chore`, `build`, `ci`, `refactor`, `test`, `perf`, `style` and `revert`. The scope is optional, since some changes span the repo. When given, it must be an existing folder, e.g. `engine/brokers` (decided 2026-11-30). A CI check (`just lint-commits`) enforces this. There is no local commit-msg hook, because hooks need setup on every machine and are easy to skip.
-- **Branches:** work happens on branches named `<type>/<issue#>-<slug>`, e.g. `feat/12-fill-model`.
-- **`master` is protected.** Changes land only through a PR with passing CI ([0004](0004-build-and-test.md)). A PR references its issue (`Fixes #12`) and any spec it implements.
-- **Merging:** rebase-merge, which keeps history linear and keeps each step's commit. Squashing would collapse the separately committable steps that working rule 3 asks for.
+- **Branches** (decided 2026-11-30):
+  - **`dev` is where work comes together.** Work branches start from `dev`, are named `<type>/<issue#>-<slug>` (e.g. `feat/12-fill-model`), and merge back into `dev` through a PR.
+  - **`master` only moves in formal merges from `dev`:** a PR from `dev` into `master`, when the owner decides.
+- **`dev` and `master` are protected.** Changes land only through a PR with passing CI ([0004](0004-build-and-test.md)). A PR references its issue (`Fixes #12`) and any spec it implements.
+- **Merging:**
+  - **Into `dev`: rebase-merge**, which keeps history linear and keeps each step's commit. Squashing would collapse the separately committable steps that working rule 3 asks for.
+  - **`dev` into `master`: a merge commit** (decided 2026-11-30). Rebase-merging would copy `dev`'s commits onto `master` under new IDs, and the next merge from `dev` would carry them again.
 - **Formatting:** no pre-commit hook. Agents run `just fmt` before calling work finished (working rule 4), and CI's format check catches anything missed.
 - **Draft specs stay local** until accepted ([`specs/README.md`](README.md)).
 
@@ -112,3 +116,4 @@ Decided 2026-11-23.
 - 2026-11-25: Test fixtures may include short slices of real data (0008).
 - 2026-11-29: The Mypy extension is recommended (scripts/0001).
 - 2026-11-30: Listed the commit types. The scope is optional, and when given must be an existing folder. `just lint-commits` checks both.
+- 2026-11-30: Added the `dev` branch. Work branches start from `dev` and are rebase-merged into it. `master` only moves in merges from `dev`, with a merge commit.
