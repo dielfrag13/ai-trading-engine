@@ -57,7 +57,7 @@ No SQLite: v0.1 has none, and a later candle store is decided when it's needed (
 - **Money and quantities:** the 128-bit fixed-point `Price`, `Quantity` and `Money` types, with `double` only for indicator math ([core/0002](../core/specs/0002-domain-model.md#prices-quantities-and-money)).
 - **Time:** one `TimePoint` type (microseconds since the Unix epoch, UTC, [specs/0005](../../specs/0005-wire-protocol.md#numbers-and-time)) and one clock abstraction, so backtests use simulated time.
 - **Formatting:** clang-format, with a committed `.clang-format`. The old repo had none.
-- **Warnings:** `-Wall -Wextra -Wpedantic` (carried over), treated as errors in CI.
+- **Warnings:** `-Wall -Wextra -Wpedantic` (carried over), treated as errors in every build, locally and in CI, so a build fails the same way everywhere (owner, 2026-11-30).
 - **Linting:** clang-tidy with its bug-finding and performance checks, from a committed `.clang-tidy`. Failures fail CI ([specs/0004](../../specs/0004-build-and-test.md#ci-github-actions)).
 
 ## Open questions
@@ -78,3 +78,4 @@ No SQLite: v0.1 has none, and a later candle store is decided when it's needed (
 - 2026-11-28: Owner review. C++23, to be confirmed against the pinned compilers. Result values for expected failures and exceptions only for bugs. A thread per session plus one network thread. Boost.Beast, simdjson, OpenSSL and time-zone support. No SQLite. Namespaces, file names, formatting, warnings and linting.
 - 2026-11-28: Accepted by the owner.
 - 2026-11-29: C++23 confirmed with GCC 15.3 and Clang 21.1 from nixpkgs 26.05, so the C++20 fallback is dropped. The time-zone rules come from Nix's pinned copy, never the host's (owner, during the Nix setup).
+- 2026-11-30: Warnings are errors in every build, not only in CI (owner, while planning #6).
