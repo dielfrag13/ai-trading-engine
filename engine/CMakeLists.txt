@@ -15,6 +15,12 @@ set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
 
 option(ENGINE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
+# The build records its git commit (engine/plugins/specs/0001). A build from a source
+# tree without a .git folder, such as a Nix build, passes the commit in instead.
+set(ENGINE_GIT_COMMIT "" CACHE STRING "Git commit to record instead of asking git")
+option(ENGINE_GIT_MODIFIED "With ENGINE_GIT_COMMIT: the tree had uncommitted changes" OFF)
+find_package(Git QUIET)
+
 find_program(CCACHE_PROGRAM ccache)
 if(CCACHE_PROGRAM AND NOT CMAKE_CXX_COMPILER_LAUNCHER)
     set(CMAKE_CXX_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
