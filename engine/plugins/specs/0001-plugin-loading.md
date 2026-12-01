@@ -16,6 +16,7 @@ Decided 2026-11-28.
 
 - **Everything is built into the engine** (decided for v0.1 on 2026-11-23).
 - **Registered explicitly, in one list.** A single function registers every built-in strategy, broker and adapter by name, and is called once at startup. Adding a strategy means adding one line there.
+  - **The list lives in `engine/app/`.** `plugins/` holds only the registry and links only `core`, since only `sessions`, `server` and `app` depend on many targets ([specs/0002](../../../specs/0002-architecture.md#engine-c)). Decided by the owner on 2026-11-30.
   - Not self-registering factories, the usual C++ alternative: when that code sits in a static library, the linker drops any file nothing refers to, so a strategy can silently vanish. The order of self-registration isn't defined either.
 - **Lists are sorted by name**, e.g. `ListStrategies` ([specs/0005](../../../specs/0005-wire-protocol.md)), so their order never depends on build or registration order.
 
@@ -26,6 +27,7 @@ A running session's code is never swapped. It would make it impossible to say wh
 ### Build identity
 
 - **The build embeds its git commit, and whether the tree had uncommitted changes** ([specs/0004](../../../specs/0004-build-and-test.md#engine-c)).
+  - **Untracked files don't count as changes.** Draft specs stay untracked by design ([specs/README](../../../specs/README.md#workflow)), and an untracked file can only reach the build through a change to a tracked one, such as a `CMakeLists.txt`.
 - **A report shows both**, e.g. `a1b2c3d (modified)` ([backtest/0001](../../backtest/specs/0001-backtest-methodology.md#reports-after-v01)). Strategies are experimented with as uncommitted code, so the commit alone would point at code that didn't produce the result.
 
 ### Loading at runtime (maybe later)
@@ -55,3 +57,4 @@ A running session's code is never swapped. It would make it impossible to say wh
 - 2026-11-23: Static registry for v0.1.
 - 2026-11-28: Owner review. Plugins are registered explicitly in one list, and lists are sorted by name. No hot reload. The build records its commit and uncommitted changes, and reports show them. Runtime loading is decided in the live-trading review.
 - 2026-11-28: Accepted by the owner.
+- 2026-11-30: The list of built-ins lives in `engine/app/`, so `plugins/` links only `core`. Untracked files don't mark a build as modified (owner, while planning #6).
