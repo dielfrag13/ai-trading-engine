@@ -86,10 +86,13 @@ Active traps to know about before working in an area. Each entry links to its is
 
 Run these in the Nix dev shell, which direnv loads, or prefix them with `nix develop -c`. CI runs the same recipes ([`specs/0004-build-and-test.md`](specs/0004-build-and-test.md)). `just` lists them all.
 
+- `just build`: build everything.
 - `just fmt`: format all code.
 - `just lint`: check formatting and lint everything, including the specs.
 - `just test`: run all tests.
+- `just build-engine [preset]` and `just test-engine [preset]`: build the engine, or build it and run its tests, with a CMake preset: `debug` (the default), `release`, `asan`, or `clang-` plus one of those ([`engine/README.md`](engine/README.md#build-and-test)). CI tests `debug` and `asan` with both compilers.
+- `just fmt-engine` and `just lint-engine`: format the engine's C++, or check its formatting and run clang-tidy.
 - `just lint-commits`: check this branch's commit messages against `origin/dev`.
 - `just flake-check`: run the checks that build in the Nix sandbox (`nix flake check`).
 
-So far they cover the specs, the scripts and the Nix files. The engine and frontend add their recipes when their code lands.
+So far they cover the specs, the scripts, the Nix files and the engine. The frontend adds its recipes when its code lands.
