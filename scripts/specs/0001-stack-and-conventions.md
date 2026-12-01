@@ -6,7 +6,7 @@
 
 ## Summary
 
-The language, packaging and conventions for the helper scripts. For now these are the market data captures. Later tools include a runner for parameter sweeps.
+The language, packaging and conventions for the helper scripts. For now these are the market data captures and two repo checks that CI runs. Later tools include a runner for parameter sweeps.
 
 ## Design
 
@@ -14,9 +14,9 @@ Decided 2026-11-29.
 
 ### Language and packaging
 
-- **Python** (carried over). The interpreter comes from the Nix dev shell, pinned through `flake.lock` ([specs/0003](../../specs/0003-environment.md)). The project's minimum Python version (`requires-python`) is set to match it when the flake is written.
+- **Python** (carried over). The interpreter comes from the Nix dev shell, pinned through `flake.lock` ([specs/0003](../../specs/0003-environment.md)). The project's minimum Python version (`requires-python`) matches it: 3.13.
 - **One Python project in `scripts/`**, with its own `pyproject.toml` and `uv.lock`, managed with uv ([specs/0003](../../specs/0003-environment.md#where-dependencies-come-from)). The frontend has its own `package.json` the same way.
-- **One package, with each tool as a command**, e.g. `uv run kraken-capture ...`. Tests live in `scripts/tests/`.
+- **One package (`trading_scripts`), with each tool as a command**, e.g. `uv run kraken-capture ...`. Tests live in `scripts/tests/`.
 - **Shared code is written once.** The two captures share their inputs, day rules and output layout ([0003](0003-alpaca-day-capture.md)). So the time-range parsing, the `DATA_DIR` file layout and safe file writing ([specs/0008](../../specs/0008-data-management.md#captured-market-data)) live in one shared module.
 
 ### Libraries
@@ -46,6 +46,8 @@ Decided 2026-11-29.
 |---|---|---|
 | Kraken capture | Rewritten from `kraken_day_capture.py`, capture only. Its replay, Parquet and 1-second-bar code is the engine's job now | [0002](0002-kraken-day-capture.md) |
 | Alpaca capture | New | [0003](0003-alpaca-day-capture.md) |
+| Spec lint (`spec-lint`) | New. Checks each spec's status line and the spec index | [specs/0004](../../specs/0004-build-and-test.md#ci-github-actions) |
+| Commit check (`commit-lint`) | New. Checks commit messages | [specs/0003](../../specs/0003-environment.md#git-conventions) |
 | Backtest runner (later) | Replaces `backtest/orchestrator.py`. It drives headless mode or the session RPCs for multi-day runs and parameter sweeps, and never implements backtest logic itself ([engine/backtest/0001](../../engine/backtest/specs/0001-backtest-methodology.md#running-and-finishing)) | Not written yet |
 
 Not ported:
@@ -67,3 +69,4 @@ Not ported:
 - 2026-11-23: Added the new Alpaca day capture.
 - 2026-11-29: Owner review. One Python project in `scripts/`, with each tool as a command and the capture code shared. argparse, httpx, mypy in strict mode, and extra ruff rules. Numbers are never floats. Only the Kraken capture is ported, rewritten. A backtest runner replaces the orchestrator later.
 - 2026-11-29: Accepted by the owner.
+- 2026-11-30: Added the spec lint and the commit-message check, which CI runs. The package is `trading_scripts`, and `requires-python` is 3.13.

@@ -82,7 +82,7 @@ Decided 2026-11-23.
 
 | Workflow | Trigger | Jobs | When |
 |---|---|---|---|
-| `ci.yml` | PRs to `master`, pushes to `master` | Conventional Commits check on the PR's commits; format and lint (C++, TS, Python, plus a spec lint: status header present, index up to date); engine build + unit tests, matrix {GCC, Clang} × {debug, asan}; frontend typecheck, Vitest and build; scripts tests; headless determinism regression | v0.1 |
+| `ci.yml` | PRs to `master`, pushes to `master` | Conventional Commits check on the PR's commits; format and lint (C++, TS, Python, plus a spec lint: status header present, index up to date, no `Draft` spec committed); engine build + unit tests, matrix {GCC, Clang} × {debug, asan}; frontend typecheck, Vitest and build; scripts tests; headless determinism regression | v0.1 |
 | `e2e.yml` | PRs that touch `frontend/` or `engine/server/` | Playwright against `just up`, replaying the `testdata/` dataset | v0.1 |
 | `nightly.yml` | Schedule | Longer backtest regressions; e2e on `master`; a PR that updates `flake.lock` | later, low priority |
 | `release.yml` | Version tag | Build the Docker images with Nix and push them to GHCR | later |
@@ -127,3 +127,4 @@ Decided 2026-11-23.
 - 2026-11-28: The determinism regression uses the fixed test strategies (engine/strategies/0001).
 - 2026-11-28: The build embeds its git commit and whether the tree had uncommitted changes (engine/plugins/0001).
 - 2026-11-29: The scripts' type checker is mypy, in strict mode (scripts/0001).
+- 2026-11-30: The spec lint also fails if a committed spec is a `Draft`.
