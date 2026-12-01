@@ -1,0 +1,34 @@
+[project]
+name = "trading-scripts"
+version = "0.1.0"
+description = "Helper tools for ai-trading-engine: data capture and repo checks (scripts/specs/0001)"
+readme = "README.md"
+# The dev shell's Python, from flake.lock (specs/0003).
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+commit-lint = "trading_scripts.commit_lint:main"
+spec-lint = "trading_scripts.spec_lint:main"
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+# Import sorting, likely bugs and modern syntax, on top of the defaults.
+extend-select = ["I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

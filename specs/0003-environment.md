@@ -81,7 +81,7 @@ Decided 2026-11-23. It ignores:
 
 Decided 2026-11-23. Agent rules are in [`AGENTS.md`](../AGENTS.md).
 
-- **Commit messages:** [Conventional Commits](https://www.conventionalcommits.org/), with the component path as the scope (decided 2026-11-20). A CI check enforces it. There is no local commit-msg hook, because hooks need setup on every machine and are easy to skip.
+- **Commit messages:** [Conventional Commits](https://www.conventionalcommits.org/), with the component path as the scope (decided 2026-11-20). The types are `feat`, `fix`, `docs`, `chore`, `build`, `ci`, `refactor`, `test`, `perf`, `style` and `revert`. The scope is optional, since some changes span the repo. When given, it must be an existing folder, e.g. `engine/brokers` (decided 2026-11-30). A CI check (`just lint-commits`) enforces this. There is no local commit-msg hook, because hooks need setup on every machine and are easy to skip.
 - **Branches:** work happens on branches named `<type>/<issue#>-<slug>`, e.g. `feat/12-fill-model`.
 - **`master` is protected.** Changes land only through a PR with passing CI ([0004](0004-build-and-test.md)). A PR references its issue (`Fixes #12`) and any spec it implements.
 - **Merging:** rebase-merge, which keeps history linear and keeps each step's commit. Squashing would collapse the separately committable steps that working rule 3 asks for.
@@ -111,3 +111,4 @@ Decided 2026-11-23.
 - 2026-11-23: Accepted by the owner.
 - 2026-11-25: Test fixtures may include short slices of real data (0008).
 - 2026-11-29: The Mypy extension is recommended (scripts/0001).
+- 2026-11-30: Listed the commit types. The scope is optional, and when given must be an existing folder. `just lint-commits` checks both.
