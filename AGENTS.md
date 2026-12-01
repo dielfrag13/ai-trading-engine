@@ -84,4 +84,12 @@ Active traps to know about before working in an area. Each entry links to its is
 
 ## Commands
 
-> Not defined yet. They will be filled in once [`specs/0003-environment.md`](specs/0003-environment.md) and [`specs/0004-build-and-test.md`](specs/0004-build-and-test.md) are accepted and the build tooling exists. Until then, no format, lint or test checks exist. Say so rather than claiming they passed.
+Run these in the Nix dev shell, which direnv loads, or prefix them with `nix develop -c`. CI runs the same recipes ([`specs/0004-build-and-test.md`](specs/0004-build-and-test.md)). `just` lists them all.
+
+- `just fmt`: format all code.
+- `just lint`: check formatting and lint everything, including the specs.
+- `just test`: run all tests.
+- `just lint-commits`: check this branch's commit messages against `origin/master`.
+- `just flake-check`: run the checks that build in the Nix sandbox (`nix flake check`).
+
+So far they cover the specs, the scripts and the Nix files. The engine and frontend add their recipes when their code lands.
