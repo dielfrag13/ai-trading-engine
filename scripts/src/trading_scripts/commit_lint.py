@@ -99,7 +99,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "range",
         nargs="?",
-        default="origin/master..HEAD",
+        default="origin/dev..HEAD",
         help="the commits to check, as a git range (default: %(default)s)",
     )
     args = parser.parse_args(argv)

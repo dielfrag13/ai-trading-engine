@@ -26,8 +26,8 @@ lint-scripts:
     {{ scripts }} ruff check scripts
     {{ scripts }} ruff format --check scripts
 
-# Check commit messages, e.g. this branch's: just lint-commits origin/master..HEAD
-lint-commits range="origin/master..HEAD":
+# Check commit messages, e.g. this branch's: just lint-commits origin/dev..HEAD
+lint-commits range="origin/dev..HEAD":
     {{ scripts }} commit-lint {{ range }}
 
 # Run all tests
