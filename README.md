@@ -4,7 +4,7 @@ yet another stock bot
 
 A C++ trading and backtesting engine (`engine/`), a React/TypeScript frontend (`frontend/`) and Python helper scripts (`scripts/`). It is built spec-first: start with the [spec index](specs/README.md), then the [overview](specs/0001-overview.md) and the [architecture](specs/0002-architecture.md). The rules for AI coding agents are in [AGENTS.md](AGENTS.md).
 
-So far the repo has its specs and the development environment. The engine, frontend and scripts come next.
+So far the repo has its specs, the development environment and CI. The engine, frontend and scripts come next.
 
 ## Setup
 
@@ -54,3 +54,5 @@ The [`justfile`](justfile) holds the commands that you, agents and CI all run ([
 - `just lint` checks formatting and lints everything, including the specs.
 - `just test` runs all tests.
 - `just flake-check` runs the checks that build in the Nix sandbox.
+
+CI runs the same recipes on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).

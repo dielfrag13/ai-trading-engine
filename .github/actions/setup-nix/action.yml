@@ -1,0 +1,20 @@
+name: Set up Nix
+description: Install Nix and restore the cached Nix store (specs/0004).
+
+runs:
+  using: composite
+  steps:
+    # Determinate Nix, at the version the setup in the README installs locally.
+    - uses: DeterminateSystems/determinate-nix-action@4b040423529d49b1a19ba918742e0aa9aa95031a # v3.24.3
+
+    # The Nix store, kept in GitHub's Actions cache: no account and no secrets.
+    - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+      with:
+        # A new toolchain gets a new cache. Until it exists, the newest older one
+        # is restored and Nix downloads only what changed.
+        primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+        restore-prefixes-first-match: nix-${{ runner.os }}-
+        # Only master saves. PRs can read master's cache, and a cache per PR
+        # would soon fill GitHub's 10 GB. No garbage collection before saving:
+        # nothing roots the dev shell, so it would be collected.
+        save: ${{ github.ref == 'refs/heads/master' }}
