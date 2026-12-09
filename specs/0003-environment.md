@@ -90,6 +90,18 @@ Decided 2026-11-23. Agent rules are in [`AGENTS.md`](../AGENTS.md).
 - **Merging:**
   - **Into `dev`: rebase-merge**, which keeps history linear and keeps each step's commit. Squashing would collapse the separately committable steps that working rule 3 asks for.
   - **`dev` into `master`: a merge commit** (decided 2026-11-30). Rebase-merging would copy `dev`'s commits onto `master` under new IDs, and the next merge from `dev` would carry them again.
+- **Releases** (decided 2026-12-09):
+  - **A release is a tagged merge of `dev` into `master`**, so `master` always holds the latest release.
+  - **Versions are `v0.MINOR.PATCH`** until the owner declares 1.0 ([0001](0001-overview.md)). Each milestone ships as a minor version (milestone v0.1 is `v0.1.0`), and fixes after it are patch versions (`v0.1.1`).
+  - **When:** once a milestone's issues are closed, or whenever the owner wants a checkpoint. Every PR into `dev` passes CI, so `dev` is always ready to release, with no release branches or code freezes.
+  - **How,** only when the owner asks for a release:
+    1. An agent opens a `dev` → `master` PR titled `chore: release vX.Y.Z`. The owner merges it, and the merge commit takes the PR's title.
+    2. The agent tags the merge commit `vX.Y.Z`.
+    3. The agent publishes a GitHub Release with the notes GitHub generates from the merged PRs, grouped by their type labels (`.github/release.yml`).
+    4. The agent closes the milestone.
+  - **No CHANGELOG file and no hotfix branches.** A fix goes into `dev` like any other change and ships in a patch release.
+  - **Tags are protected:** a ruleset stops `v*` tags from being moved or deleted, so a version always names the same code.
+  - **Spec statuses:** a release is a natural point for the owner to mark the specs whose work shipped as `Implemented`.
 - **Formatting:** no pre-commit hook. Agents run `just fmt` before calling work finished (working rule 4), and CI's format check catches anything missed.
 - **Draft specs stay local** until accepted ([`specs/README.md`](README.md)).
 
@@ -119,3 +131,4 @@ Decided 2026-11-23.
 - 2026-11-30: Listed the commit types. The scope is optional, and when given must be an existing folder. `just lint-commits` checks both.
 - 2026-11-30: Added the `dev` branch. Work branches start from `dev` and are rebase-merged into it. `master` only moves in merges from `dev`, with a merge commit.
 - 2026-12-09: Merged work branches are deleted, locally and on GitHub.
+- 2026-12-09: Added releases: a tagged merge of `dev` into `master`, with generated release notes.
