@@ -42,6 +42,7 @@ ruff (lint + format), mypy in strict mode ([scripts/0001](../scripts/specs/0001-
 **Decision (2026-11-22): `just`.** A root `justfile` holds the commands that humans, agents and CI all run: `just fmt`, `just lint`, `just build`, `just test`, `just e2e`, `just up`, `just down`, and so on. The dev shell provides `just`. Outside it, use `nix develop -c just <recipe>`.
 
 - CI calls `just` recipes. It never keeps its own copies of the commands.
+- `just ci` runs every check CI runs, so a branch can be checked before it is pushed.
 - **`nix flake check`** covers the checks that build hermetically in the Nix sandbox: the engine build, its tests and the format check (decided 2026-11-23). The frontend and scripts checks run through `just`, locally and in CI.
 - **The frontend is not a Nix package yet.** Building it in the Nix sandbox means updating a dependency hash on every `pnpm-lock.yaml` change. v0.1 needs no Docker images, so that choice is deferred until images are built.
 
@@ -133,3 +134,4 @@ Decided 2026-11-23.
 - 2026-11-30: The spec lint also fails if a committed spec is a `Draft`.
 - 2026-11-30: Chose the Nix installer and cache for CI. Actions are pinned to a commit SHA.
 - 2026-11-30: CI runs on `dev` as well as `master`, and both are protected (0003).
+- 2026-12-09: Added `just ci`, which runs every check CI runs.

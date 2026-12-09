@@ -41,3 +41,6 @@ test-scripts:
 # Run the checks that build in the Nix sandbox
 flake-check:
     nix flake check
+
+# Run every check CI runs, to check a branch before pushing it
+ci: lint-commits lint test flake-check
