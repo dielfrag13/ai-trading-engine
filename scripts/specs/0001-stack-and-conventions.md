@@ -6,7 +6,7 @@
 
 ## Summary
 
-The language, packaging and conventions for the helper scripts. For now these are the market data captures and two repo checks that CI runs. Later tools include a runner for parameter sweeps.
+The language, packaging and conventions for the helper scripts. For now these are the market data captures, two repo checks that CI runs, and a view of the open issues for planning parallel work. Later tools include a runner for parameter sweeps.
 
 ## Design
 
@@ -48,6 +48,7 @@ Decided 2026-11-29.
 | Alpaca capture | New | [0003](0003-alpaca-day-capture.md) |
 | Spec lint (`spec-lint`) | New. Checks each spec's status line and the spec index | [specs/0004](../../specs/0004-build-and-test.md#ci-github-actions) |
 | Commit check (`commit-lint`) | New. Checks commit messages | [specs/0003](../../specs/0003-environment.md#git-conventions) |
+| Issue lanes (`lanes`) | New. Shows the open issues as lanes: chains of tickets one agent can take in order, from GitHub's blocked-by links | [AGENTS.md](../../AGENTS.md#github-issues) |
 | Backtest runner (later) | Replaces `backtest/orchestrator.py`. It drives headless mode or the session RPCs for multi-day runs and parameter sweeps, and never implements backtest logic itself ([engine/backtest/0001](../../engine/backtest/specs/0001-backtest-methodology.md#running-and-finishing)) | Not written yet |
 
 Not ported:
@@ -70,3 +71,4 @@ Not ported:
 - 2026-11-29: Owner review. One Python project in `scripts/`, with each tool as a command and the capture code shared. argparse, httpx, mypy in strict mode, and extra ruff rules. Numbers are never floats. Only the Kraken capture is ported, rewritten. A backtest runner replaces the orchestrator later.
 - 2026-11-29: Accepted by the owner.
 - 2026-11-30: Added the spec lint and the commit-message check, which CI runs. The package is `trading_scripts`, and `requires-python` is 3.13.
+- 2026-12-09: Added `lanes`, which shows the open issues as lanes for parallel work.

@@ -63,7 +63,7 @@ Agents may create issues with `gh issue create`, but only for a ticket the owner
 | Acceptance criteria | yes | A checklist of testable statements. For bugs: the expected behavior holds and a regression test covers it. |
 | Proposed approach | no | A high-level starting point for the implementing agent. Not a step plan. |
 | Out of scope | no | What is deliberately excluded, with links to follow-up issues where they exist. |
-| Dependencies | no | Blocked by / blocks, as issue links. |
+| Dependencies | no | Blocked by / blocks, as issue links. Also record each one as a GitHub dependency (`gh issue create --blocked-by`, or `gh issue edit --add-blocked-by`), which `just lanes` reads. |
 | Open questions | no | Anything unresolved. |
 | Notes | no | Anything else. |
 
@@ -98,5 +98,6 @@ Run these in the Nix dev shell, which direnv loads, or prefix them with `nix dev
 - `just lint-commits`: check this branch's commit messages against `origin/dev`.
 - `just flake-check`: run the checks that build in the Nix sandbox (`nix flake check`).
 - `just ci`: run every check CI runs, to check a branch before pushing it.
+- `just lanes`: show the open issues as lanes, chains of tickets one agent can take in order, from their blocked-by links. Claude Code's `/show-lanes` runs it.
 
 So far they cover the specs, the scripts, the frontend and the Nix files. The engine adds its recipes when its code lands. Each component also has its own recipes, such as `just test-frontend`. How to run the frontend's dev server is in [`frontend/README.md`](frontend/README.md).
