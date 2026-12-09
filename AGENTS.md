@@ -37,6 +37,7 @@ This repo uses spec-driven development. The process is described in [`specs/READ
 - **Delete a work branch once its merge into `dev` is confirmed.** Check with `gh pr view` that the PR is merged and that its head commit is the branch's tip, so nothing unmerged is lost. Then delete the local branch, and the remote one if GitHub hasn't already. Rebase-merge gives the commits new IDs, so `git branch -d` refuses and `git branch -D` is needed. Deleting any other branch still needs approval.
 - **Releases only when the owner asks.** Never open a release PR, push a tag or publish a GitHub Release unless the owner asks. The steps are in [`specs/0003-environment.md`](specs/0003-environment.md#git-conventions).
 - **Label each PR with its issue's type label** (`bug`, `enhancement` or `documentation`), so the release notes can group it.
+- **Every PR has a How to verify section:** a numbered list of steps that let the owner, or an agent checking the work, see the change working. Each step is a command to run or something to look at (e.g. a screen in the UI, or a page on GitHub), with the result to expect. CI passing isn't a step: the PR already shows it.
 - **Use [Conventional Commits](https://www.conventionalcommits.org/)**, e.g. `feat(engine/brokers): add fee model`, `fix(frontend): ...`, `docs(specs): ...`. Use the component path as the scope. Reference the spec or issue in the body (`Implements engine/brokers/specs/0001`, `Fixes #12`).
 - **Stage files by name** (`git add <paths>`). Never use `git add -A`, `git add .` or wildcards: that is how data and logs end up committed.
 - **No destructive commands without approval.** This includes `rm -rf`, `git reset --hard`, `git push --force`, `git clean`, rewriting history, deleting branches (except merged work branches, above), and dropping or overwriting data files and databases.
@@ -57,7 +58,8 @@ Agents may create issues with `gh issue create`, but only for a ticket the owner
 | Section | Required | Contents |
 |---|---|---|
 | Summary | yes | One or two sentences: what this delivers or fixes. |
-| Context | yes | The why behind the ask. Link a related spec if you know one. For bugs: steps to reproduce, expected vs. actual behavior, and the environment (commit, OS, session config, relevant log lines). |
+| Why | yes | A paragraph on the problem and why we care: what goes wrong, or stays out of reach, without this, and what it makes possible. |
+| Context | yes | Background for the implementing agent. Link related specs and issues. For bugs: steps to reproduce, expected vs. actual behavior, and the environment (commit, OS, session config, relevant log lines). |
 | Acceptance criteria | yes | A checklist of testable statements. For bugs: the expected behavior holds and a regression test covers it. |
 | Proposed approach | no | A high-level starting point for the implementing agent. Not a step plan. |
 | Out of scope | no | What is deliberately excluded, with links to follow-up issues where they exist. |
