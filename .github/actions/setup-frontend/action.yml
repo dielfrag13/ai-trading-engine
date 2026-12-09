@@ -1,0 +1,27 @@
+name: Set up the frontend
+description: Install the frontend's packages through a cached pnpm store (specs/0004). Needs setup-nix first.
+
+runs:
+  using: composite
+  steps:
+    - id: store
+      shell: bash
+      run: echo "path=$(nix develop -c pnpm --dir frontend store path)" >> "$GITHUB_OUTPUT"
+
+    # One cache per lockfile, with no fallback to an older one: restoring an old
+    # store and saving it again would keep every package it ever held.
+    - id: restore
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.store.outputs.path }}
+        key: pnpm-${{ runner.os }}-${{ hashFiles('frontend/pnpm-lock.yaml') }}
+
+    - shell: bash
+      run: nix develop -c just install-frontend
+
+    # Only dev and master save, as for the Nix store.
+    - if: steps.restore.outputs.cache-hit != 'true' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/master')
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.store.outputs.path }}
+        key: ${{ steps.restore.outputs.cache-primary-key }}

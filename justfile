@@ -71,4 +71,4 @@ flake-check:
     nix flake check
 
 # Run every check CI runs, to check a branch before pushing it
-ci: lint-commits lint test flake-check
+ci: lint-commits lint test build flake-check
