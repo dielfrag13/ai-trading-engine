@@ -1,4 +1,7 @@
 {
   // clangd replaces the Microsoft C/C++ extension's IntelliSense, which conflicts with it (specs/0003).
-  "C_Cpp.intelliSenseEngine": "disabled"
+  "C_Cpp.intelliSenseEngine": "disabled",
+  // clangd reads the compile commands of the engine's debug preset (specs/0003).
+  // `just build-engine` creates them.
+  "clangd.arguments": ["--compile-commands-dir=${workspaceFolder}/engine/build/debug"]
 }

@@ -1,0 +1,7 @@
+# The engine's C++ formatting (engine/specs/0001), close to the old repo's hand style:
+# 4-space indents, 100 columns, and & and * next to the type.
+BasedOnStyle: LLVM
+IndentWidth: 4
+AccessModifierOffset: -4
+ColumnLimit: 100
+PointerAlignment: Left

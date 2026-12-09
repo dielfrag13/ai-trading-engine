@@ -50,6 +50,7 @@ Without direnv, `nix develop` opens the same shell, but secrets then have to be 
 
 The [`justfile`](justfile) holds the commands that you, agents and CI all run ([specs/0004](specs/0004-build-and-test.md)). `just` lists them. The main ones:
 
+- `just build` builds everything.
 - `just fmt` formats all code.
 - `just lint` checks formatting and lints everything, including the specs.
 - `just test` runs all tests.

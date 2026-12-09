@@ -55,6 +55,39 @@ jobs:
       - uses: ./.github/actions/setup-nix
       - run: nix develop -c just test-scripts
 
+  engine:
+    name: engine (${{ matrix.compiler }}, ${{ matrix.build }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      # One failing combination shouldn't hide the others' results.
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+        build: [debug, asan]
+    env:
+      # The CMake preset (engine/CMakePresets.json): GCC presets have no prefix.
+      PRESET: ${{ matrix.compiler == 'clang' && 'clang-' || '' }}${{ matrix.build }}
+      CCACHE_MAXSIZE: 500M
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-nix
+      # ccache's files, in GitHub's Actions cache. As with the Nix store, only dev and
+      # master save one, and a PR restores the newest.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ env.PRESET }}-${{ github.sha }}
+          restore-keys: ccache-${{ env.PRESET }}-
+      - run: nix develop -c just test-engine "$PRESET"
+      - if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/master'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ env.PRESET }}-${{ github.sha }}
+
   flake-check:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
