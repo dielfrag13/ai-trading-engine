@@ -42,6 +42,10 @@ lint-frontend: install-frontend
 lint-commits range="origin/dev..HEAD":
     {{ scripts }} commit-lint {{ range }}
 
+# Show the open issues as lanes for parallel work, e.g. just lanes --milestone v0.1
+lanes *args:
+    {{ scripts }} lanes {{ args }}
+
 # Run all tests
 test: test-scripts test-frontend
 
