@@ -1,0 +1,11 @@
+# Groups the release notes GitHub generates by each PR's type label (specs/0003).
+changelog:
+  categories:
+    - title: Features
+      labels: [enhancement]
+    - title: Fixes
+      labels: [bug]
+    - title: Documentation
+      labels: [documentation]
+    - title: Other changes
+      labels: ["*"]
