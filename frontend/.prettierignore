@@ -1,0 +1,4 @@
+dist/
+pnpm-lock.yaml
+# Markdown, the specs included, keeps the style used across the repo.
+*.md
