@@ -85,6 +85,7 @@ Decided 2026-11-23. Agent rules are in [`AGENTS.md`](../AGENTS.md).
 - **Branches** (decided 2026-11-30):
   - **`dev` is where work comes together.** Work branches start from `dev`, are named `<type>/<issue#>-<slug>` (e.g. `feat/12-fill-model`), and merge back into `dev` through a PR.
   - **`master` only moves in formal merges from `dev`:** a PR from `dev` into `master`, when the owner decides.
+  - **Merged work branches are deleted** (decided 2026-12-09). GitHub deletes the remote branch when its PR merges. The agent deletes its local copy once it confirms that the PR merged and that the PR's head commit is the branch's tip.
 - **`dev` and `master` are protected.** Changes land only through a PR with passing CI ([0004](0004-build-and-test.md)). A PR references its issue (`Fixes #12`) and any spec it implements.
 - **Merging:**
   - **Into `dev`: rebase-merge**, which keeps history linear and keeps each step's commit. Squashing would collapse the separately committable steps that working rule 3 asks for.
@@ -117,3 +118,4 @@ Decided 2026-11-23.
 - 2026-11-29: The Mypy extension is recommended (scripts/0001).
 - 2026-11-30: Listed the commit types. The scope is optional, and when given must be an existing folder. `just lint-commits` checks both.
 - 2026-11-30: Added the `dev` branch. Work branches start from `dev` and are rebase-merged into it. `master` only moves in merges from `dev`, with a merge commit.
+- 2026-12-09: Merged work branches are deleted, locally and on GitHub.
