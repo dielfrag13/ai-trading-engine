@@ -34,6 +34,7 @@ v0.1 ([specs/0001](../../specs/0001-overview.md#milestones)) needs only:
 - **After a reload, or in a new window,** the frontend lists the sessions (`ListSessions`, [specs/0005](../../specs/0005-wire-protocol.md#v01)) and shows the running one.
 - **Price chart:** see the v0.1 scope under [Charts](#charts).
 - **Times:** shown in US Eastern ([Time display](#time-display)).
+- **Connection status and error boundary** ([specs/0009](../../specs/0009-observability.md#v01)): see [Alerts and status](#alerts-and-status).
 
 Everything else in this spec is later work.
 
@@ -121,6 +122,8 @@ Everything else in this section is later work: candlesticks, a high–low band b
 
 ### Alerts and status
 
+- **The connection to the engine is always shown** (v0.1, [0002](0002-state-and-data-flow.md#connection)): connecting, connected, or disconnected and retrying. If the engine refuses the connection, e.g. because the protocol versions differ ([specs/0005](../../specs/0005-wire-protocol.md#transport-and-encoding)), its error is shown.
+- **An error boundary** (v0.1, carried over) catches a crash in the UI and shows the error's message and stack trace instead of a blank page. It also logs the error to the browser console. It wraps the whole app, outside the UI kit's provider, so it still shows if the UI kit itself fails.
 - `Notification` events appear as toasts, with severity shown by color. A toast for a background session names the session and links to its tab.
 - Risk and connectivity states (`TradingHalted`, `KillSwitchActivated`, `FeedDisconnected`, `StaleDataDetected`) show as a persistent banner on the affected tab until cleared, not just as a toast.
 - **Sounds (later):** optional sounds for fills and other chosen events, set per event type, so activity is noticed while the user is looking elsewhere. They play for background tabs and hidden pages too, since those stay subscribed. Browsers block sound until the user has clicked or typed on the page, so after a reload, sounds start with the first click.
@@ -174,3 +177,4 @@ All windows connected to the engine see the same sessions and the same state. Op
 - 2026-11-28: Owner review. The backtest form picks its range from the data on disk, replacing the whole-day shortcut and the definition of a day. A progress bar in v0.1. The chart is always complete: it re-fetches after `EventsDropped`, and fetches candles and markers (`QueryMarkers`) after a catch-up. Every marker is drawn in v0.1. Open tabs stay subscribed. Closing a tab never stops a session, and a closed tab stays subscribed for 10 seconds. Fixed tab layout, open tabs remembered per window, zoom per window, presets sized by the zoom rule, larger candle sizes later. Later: extended-hours shading, sounds, Sync now and data gaps on paper/live tabs. Replaced the downsampled indicator, and turned the TODO sections into later work.
 - 2026-11-29: `ListSessions` finds the running session after a reload or in a new window (0005).
 - 2026-11-29: Accepted by the owner.
+- 2026-11-30: The v0.1 scope lists the connection status and the error boundary that specs/0009 already put in v0.1, described under Alerts and status (owner, during #7).
