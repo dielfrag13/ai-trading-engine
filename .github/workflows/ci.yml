@@ -2,26 +2,26 @@
 # runs a `just` recipe in the Nix dev shell: the same command a developer runs.
 name: ci
 
+# Every pushed branch, so its checks are known before a PR is opened. A PR shows
+# its head commit's checks, so a pull_request trigger would only run them twice.
 on:
-  pull_request:
-    branches: [dev, master]
   push:
-    branches: [dev, master]
+    branches: ["**"]
 
 # The repo is public: jobs only read it, and none uses secrets.
 permissions:
   contents: read
 
-# A new push to a PR cancels that PR's older run.
+# A new push to a work branch cancels its older run. dev and master finish every run.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/master' }}
 
 jobs:
   commits:
-    # Commits reach dev and master only through PRs, so only a PR's commits
-    # are checked.
-    if: github.event_name == 'pull_request'
+    # A work branch's own commits: those not on dev yet. dev and master get
+    # commits only through PRs, whose branches were checked here first.
+    if: github.ref != 'refs/heads/dev' && github.ref != 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -30,10 +30,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-nix
-      - run: nix develop -c just lint-commits "$PR_BASE..$PR_HEAD"
-        env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+      - run: nix develop -c just lint-commits origin/dev..HEAD
 
   lint:
     runs-on: ubuntu-24.04

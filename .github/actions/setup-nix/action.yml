@@ -14,7 +14,8 @@ runs:
         # is restored and Nix downloads only what changed.
         primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
         restore-prefixes-first-match: nix-${{ runner.os }}-
-        # Only dev and master save. A PR can read its base branch's cache, and
-        # a cache per PR would soon fill GitHub's 10 GB. No garbage collection
-        # before saving: nothing roots the dev shell, so it would be collected.
+        # Only dev and master save. Other branches read the default branch's
+        # (dev's) cache, and a cache per branch would soon fill GitHub's 10 GB.
+        # No garbage collection before saving: nothing roots the dev shell, so
+        # it would be collected.
         save: ${{ github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/master' }}

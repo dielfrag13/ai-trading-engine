@@ -55,4 +55,4 @@ The [`justfile`](justfile) holds the commands that you, agents and CI all run ([
 - `just test` runs all tests.
 - `just flake-check` runs the checks that build in the Nix sandbox.
 
-CI runs the same recipes on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+CI runs the same recipes on every branch pushed to GitHub ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). `just ci` runs all of them locally, to check a branch before pushing it.
